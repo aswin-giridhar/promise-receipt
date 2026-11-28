@@ -1,0 +1,73 @@
+{
+  "url": "https://wanted-conference-gardening-gallery.trycloudflare.com/",
+  "domain": "wanted-conference-gardening-gallery.trycloudflare.com",
+  "name": "Trycloudflare",
+  "captured_at": "2026-11-28 14:28:53 GMT Standard Time",
+  "agent": "h/web-surfer-flash",
+  "promises": {
+    "product": {
+      "product_name": "Copper Whistling Kettle 1.8L",
+      "seller": "Hearth & Kettle",
+      "price_gbp": 89.0,
+      "was_price_gbp": 119.0,
+      "in_stock": true,
+      "delivery_promise": "Free next-day delivery if you order by 8pm.",
+      "delivery_cost_gbp": 0.0,
+      "other_claims": [
+        "3-year Hearth & Kettle guarantee.",
+        "Free returns within 60 days."
+      ],
+      "key_quote": "Delivery: Free next-day delivery if you order by 8pm.",
+      "evidence_url": "https://wanted-conference-gardening-gallery.trycloudflare.com/",
+      "summary": "Product page for Copper Whistling Kettle 1.8L at Hearth & Kettle: \u00a389.00 (was \u00a3119.00), in stock, free next-day delivery if ordered by 8pm, with a 3-year guarantee and free returns within 60 days."
+    },
+    "returns": {
+      "returns_days": 60,
+      "free_returns": true,
+      "return_cost_gbp": 0.0,
+      "refund_method": "Full refund to your original payment method",
+      "exclusions": [
+        "Personalised items and opened descaler sachets cannot be returned."
+      ],
+      "policy_last_updated": "1 September 2026",
+      "key_quote": "You can return any item within 60 days of delivery for a full refund to your original payment method.",
+      "evidence_url": "https://wanted-conference-gardening-gallery.trycloudflare.com/returns",
+      "summary": "Hearth & Kettle offers a 60-day returns window with free returns, full refunds to the original payment method, and exclusions for personalised items and opened descaler sachets."
+    },
+    "terms": {
+      "guarantee_years": 3.0,
+      "price_promise": "if you find the same kettle cheaper at a UK retailer within 7 days, we will refund the difference.",
+      "cancellation_days": 14,
+      "terms_last_updated": "1 September 2026",
+      "key_quotes": [
+        "All kettles carry a 3-year Hearth & Kettle guarantee against manufacturing defects.",
+        "You may cancel an online order within 14 days of delivery under the Consumer Contracts Regulations.",
+        "Price promise: if you find the same kettle cheaper at a UK retailer within 7 days, we will refund the difference."
+      ],
+      "evidence_url": "https://wanted-conference-gardening-gallery.trycloudflare.com/terms",
+      "summary": "Hearth & Kettle offers a 3-year guarantee, a price-match promise (refund difference if cheaper at a UK retailer within 7 days), and 14 days to cancel an online order."
+    }
+  },
+  "evidence": {
+    "terms": {
+      "sha256": "b5083d9b712fdbc8a5c921e42c116350821070451c3a59ab6118af3d7c211e75",
+      "bytes": 58511
+    },
+    "returns": {
+      "sha256": "e208b5acaeee4f67c45ad78d88bd8904f8a8c24ff231c1af8687a86940c45305",
+      "bytes": 50641
+    },
+    "product": {
+      "sha256": "872f2858dcdb9e054aed07bb60575ff9cace7f9357d56fc692853acf108c99b6",
+      "bytes": 53160
+    }
+  },
+  "unverified": [],
+  "sessions": {
+    "product": "e6701d27-29b3-4a69-9b6e-1d6a74e9fead",
+    "returns": "1563f029-df3a-49d1-b997-a8f5d3f9bb3c",
+    "terms": "697ae3a6-9d4f-434e-bba8-422844977ed2"
+  },
+  "hash": "cae7ce6977a18557adcbf786c36d7a4fbf19549170c9f5be4c9dc65b5b6b3453",
+  "id": "cae7ce6977a1"
+}

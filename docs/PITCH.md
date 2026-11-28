@@ -1,0 +1,64 @@
+# Promise Receipt: pitch kit
+
+## One-liner
+
+**You get a receipt for what you paid. Promise Receipt gives you one for what they promised.**
+
+## The 2-minute pitch (about 280 words)
+
+> Think of the last time a shop let you down. The delivery date slipped. The "free returns" turned out to cost
+> six pounds fifty. The guarantee was shorter than you remembered. You complained, and lost, because you couldn't
+> prove what the website said on the day you bought. That page has changed since. Your bank statement proves what
+> you paid; nothing proves what you were promised.
+>
+> Promise Receipt does. Paste a product page before you buy. Three H computer-use agents open the real site in
+> parallel: one reads the product page, one finds the returns policy, one finds the terms of sale. You watch them
+> live, and you can steer or stop them. Each promise comes back as a typed field, with the exact sentence and the
+> page it came from. The screenshots are hashed, and the whole thing is sealed with SHA-256. Change one character
+> and the seal breaks.
+>
+> *(demo: capture)*
+>
+> Later, press Check now. The same agents go back to the exact pages the receipt quoted. Code, not the AI, compares
+> then and now, and marks each change as worse or better for you. If a promise was broken, your complaint letter is
+> already drafted from the sealed facts.
+>
+> *(demo: move the goalposts, check)*
+>
+> Why computer use? Because promises are scattered: the price is on the product page, the returns window is three
+> clicks into a help centre, the guarantee is in clause 7 of the terms. No API gives you all three; a careful
+> customer would have to click through each and screenshot them. Nobody does. The agents do it in five minutes.
+>
+> Promise Receipt: keep the receipt for the promise.
+
+## Live demo script (about 2 minutes)
+
+**Before going on stage**
+- Servers: `..\.venv\Scripts\python -m uvicorn app:app --port 8001` and `... demo_shop:app --port 8002`,
+  plus `cloudflared tunnel --url http://127.0.0.1:8002`. Note the tunnel URL; it changes on every restart.
+- Open http://127.0.0.1:8001/?demo. Shop switch on **honest**.
+- No other agent runs in the 5 minutes before (the account has 3 parallel slots).
+
+**On stage**
+1. Paste the IKEA BILLY URL and press **Capture**. Three cards boot (~60s). Talk over it.
+2. Open the recorded **IKEA** receipt: £55, 365-day free returns, 14-day cancellation, terms dated 01/06/2025,
+   three hashed screenshots, "seal intact".
+3. Switch to the demo shop. Open the recorded **Hearth & Kettle** receipt (captured when the shop was honest).
+   Press **move the goalposts** (price £89→£109, free 60-day returns→14 days paid, 3-year→1-year guarantee).
+4. Open the recorded check: **Promise broken**, a then-vs-now table, the letter. Press **Hear it**.
+5. If the live IKEA capture finished, show it sealed. If not: "it takes as long as a careful customer would."
+
+## Likely Q&A
+
+- **"Isn't this just a screenshot?"** A screenshot is one page and proves nothing about when it was taken or
+  whether it was edited. The receipt is three pages found by navigating, typed, quoted, hashed and sealed, and it
+  can be re-checked automatically.
+- **"Is the hash legally binding?"** No. It proves the receipt has not been edited since capture. Proving *when*
+  needs a trusted timestamp (RFC 3161 or a public transparency log); that is the next step and a few lines.
+- **"The agent could misread the page."** Every field carries the verbatim quote and the page URL, and unverified
+  agents are shown as not checked, never as changes. Wording differences between runs are "reworded" and never
+  count as a broken promise; only numbers and yes/no facts do.
+- **"Why a demo shop?"** Real retailers don't change their returns policy on cue. The shop is fictional, labelled
+  on every page, and the IKEA receipt shows the same pipeline on a real site.
+- **"Who pays?"** Shoppers free (browser button at checkout). Card issuers and chargeback/consumer-claims firms
+  pay for evidence that wins disputes. Retailers could use it on themselves for promise consistency across pages.
