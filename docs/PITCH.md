@@ -25,6 +25,9 @@
 >
 > *(demo: move the goalposts, check)*
 >
+> And you don't have to remember to check. Press Watch, and H's own scheduler sends the agents back every fifteen
+> minutes until your order arrives, even with this app closed. The receipt watches itself.
+>
 > Why computer use? Because promises are scattered: the price is on the product page, the returns window is three
 > clicks into a help centre, the guarantee is in clause 7 of the terms. No API gives you all three; a careful
 > customer would have to click through each and screenshot them. Nobody does. The agents do it in five minutes.
@@ -47,7 +50,9 @@
    Press **move the goalposts** (price £89→£109, free 60-day returns→14 days paid, 3-year→1-year guarantee).
 4. Open the recorded check (a real run against the shop after the switch, 14:31): **Promise broken**, 6 promises
    worse (price, delivery, returns window, free returns, return cost, guarantee), 0 false alarms. Show the letter.
-5. If the live IKEA capture finished, show it sealed. If not: "it takes as long as a careful customer would."
+5. Show the **Watch** panel on the Hearth & Kettle receipt: three H schedules, their runs, next fire time, and the
+   verdict computed from the scheduled sessions' answers. Press nothing else: it updates itself every 20s.
+6. If the live IKEA capture finished, show it sealed. If not: "it takes as long as a careful customer would."
 
 ## Likely Q&A
 

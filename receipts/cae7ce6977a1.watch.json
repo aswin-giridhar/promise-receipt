@@ -1,0 +1,11 @@
+{
+  "receipt_id": "cae7ce6977a1",
+  "schedules": {
+    "product": "f8fef40a-2990-415b-b7c5-c0b146eb5892",
+    "returns": "6d1d4340-1a02-4671-9833-bdc03d2ff22a",
+    "terms": "a4f4afbe-a9c5-4380-a765-1533322aaa4d"
+  },
+  "cron": "*/15 * * * *",
+  "repeats": 6,
+  "created_at": "2026-11-28 14:58:06 GMT Standard Time"
+}

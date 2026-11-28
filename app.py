@@ -452,6 +452,147 @@ def shot(u: str):
     return Response(_shot_cache[u], media_type="image/png", headers={"Cache-Control": "max-age=3600"})
 
 
+# ----------------------------------------------------------------------------- watch (H Schedules)
+#
+# "This receipt watches itself": one H schedule per probe re-reads the exact page the receipt quoted, on
+# H's own timer, whether or not this app is open. Reading the watch collects each probe's newest structured
+# answer from the scheduled sessions and diffs it against the sealed promises, exactly like a manual check.
+
+WATCH_CRON = os.getenv("RECEIPT_WATCH_CRON", "*/15 * * * *")
+WATCH_REPEATS = int(os.getenv("RECEIPT_WATCH_REPEATS", "6"))  # bounded: a watch never runs forever
+
+
+def watch_path(rid: str) -> Path:
+    return RECEIPTS / f"{rid}.watch.json"
+
+
+def probe_page(rec: Dict[str, Any], key: str) -> str:
+    return (rec.get("promises", {}).get(key) or {}).get("evidence_url") or rec["url"]
+
+
+@app.post("/api/watch/{rid}")
+def watch_start(rid: str):
+    rec = load_receipt(rid)
+    if not check_seal(rec):
+        raise HTTPException(409, "This receipt's seal does not match its contents.")
+    if watch_path(rid).exists():
+        return json.loads(watch_path(rid).read_text(encoding="utf-8"))
+    from hai_agents import CronTiming, SessionRequest
+
+    c = client()
+    schedules: Dict[str, Any] = {}
+    try:
+        for key, spec in PROBES.items():
+            if key not in rec.get("promises", {}):
+                continue
+            url = probe_page(rec, key)
+            task = build_task(key, url, rec.get("name") or rec["domain"])
+            if url != rec["url"]:
+                task += f"\n\nThe product being bought is at {rec['url']}."
+            sr = SessionRequest(
+                agent=AGENT, messages=task,
+                overrides={"agent.answer_format": spec["schema"].model_json_schema()},
+                max_time_s=MAX_TIME_S, max_steps=MAX_STEPS, queue=True, idle_timeout_s=60,
+            )
+            s = c.schedules.create_schedule(
+                name=f"promise-receipt-{rid}-{key}"[:80], description=f"Re-check {key} promises of receipt {rid}",
+                timing=CronTiming(expression=WATCH_CRON, timezone="Europe/London"),
+                session_request=sr, repeats=WATCH_REPEATS,
+            )
+            schedules[key] = s.id
+            c.schedules.trigger_schedule(s.id)  # first look now, then on the timer
+    except Exception as exc:
+        for sid in schedules.values():  # never leave half a watch running
+            try:
+                c.schedules.delete_schedule(sid)
+            except Exception:
+                pass
+        raise HTTPException(502, f"Could not create the watch: {type(exc).__name__}: {exc}"[:300])
+    w = {"receipt_id": rid, "schedules": schedules, "cron": WATCH_CRON, "repeats": WATCH_REPEATS, "created_at": now()}
+    watch_path(rid).write_text(json.dumps(w, indent=2), encoding="utf-8")
+    return w
+
+
+def _answer(raw: Any, schema) -> Optional[Dict[str, Any]]:
+    """A scheduled session's structured answer, validated with the same schema as a live run; else None."""
+    if raw is None:
+        return None
+    try:
+        data = json.loads(raw) if isinstance(raw, str) else raw
+        return schema.model_validate(data).model_dump()
+    except Exception:
+        return None
+
+
+@app.get("/api/watch/{rid}")
+def watch_status(rid: str):
+    rec = load_receipt(rid)
+    if not watch_path(rid).exists():
+        return {"watching": False}
+    w = json.loads(watch_path(rid).read_text(encoding="utf-8"))
+    c = client()
+    results: Dict[str, Dict[str, Any]] = {}
+    probes_out: Dict[str, Any] = {}
+    for key, sid in w["schedules"].items():
+        schema = PROBES[key]["schema"]
+        info: Dict[str, Any] = {"runs": []}
+        try:
+            sch = c.schedules.get_schedule(sid)
+            info.update(paused=sch.paused, sessions_created=sch.sessions_created,
+                        next_run=str(sch.next_run_times[0]) if sch.next_run_times else None)
+            runs = c.schedules.list_schedule_runs(sid, size=6).items
+        except Exception as exc:
+            info["error"] = f"{type(exc).__name__}: {exc}"[:200]
+            runs = []
+        for run in runs:
+            r = {"at": str(run.scheduled_for), "status": str(run.status), "session_id": run.session_id,
+                 "manual": run.triggered_manually, "error": run.error}
+            if run.session_id and key not in results:
+                try:
+                    sess = c.sessions.get_session(run.session_id)
+                    f = _answer(sess.latest_answer, schema)
+                    if f is not None:
+                        results[key] = {"status": "done", "finding": f, "session_id": run.session_id, "at": r["at"]}
+                        r["answered"] = True
+                        try:
+                            c.sessions.cancel_session(run.session_id)  # free the parallel slot once answered
+                        except Exception:
+                            pass
+                    else:
+                        r["answered"] = False
+                except Exception as exc:
+                    r["error"] = f"{type(exc).__name__}"[:80]
+            info["runs"].append(r)
+        probes_out[key] = info
+        results.setdefault(key, {"status": "pending"})
+    diff = compare(rec.get("promises", {}), results)
+    if diff["worse"] > 0:
+        diff["letter"] = dispute_letter(rec, diff, now())
+    diff["checked_at"] = now()
+    return {"watching": True, "watch": w, "probes": probes_out, "diff": diff,
+            "answered_at": {k: v.get("at") for k, v in results.items() if v.get("status") == "done"}}
+
+
+@app.delete("/api/watch/{rid}")
+def watch_stop(rid: str):
+    if not RID_RE.match(rid):
+        raise HTTPException(400, "Bad receipt id")
+    if not watch_path(rid).exists():
+        return {"watching": False}
+    w = json.loads(watch_path(rid).read_text(encoding="utf-8"))
+    c = client()
+    failed = []
+    for sid in w["schedules"].values():
+        try:
+            c.schedules.delete_schedule(sid)
+        except Exception:
+            failed.append(sid)
+    if failed:
+        raise HTTPException(502, f"Could not delete schedules {failed}; try again.")
+    watch_path(rid).unlink()
+    return {"watching": False}
+
+
 DEMO_STATE = ROOT / "demo_shop_state.json"
 
 

@@ -21,6 +21,12 @@ receipt afterwards and the seal breaks.
 vs now, marks each change *worse* or *better* for you, and drafts a complaint letter from the sealed facts.
 Wording differences between two agent runs are shown as *reworded* and never count as a broken promise.
 
+**Watch this receipt** hands the re-check to **H Schedules**: one schedule per agent re-reads the exact page the
+receipt quoted, on H's own timer (every 15 minutes, 6 times by default), whether or not this app is open. Each
+scheduled session returns the same typed answer (the schema is passed as `agent.answer_format`), is validated with
+the same pydantic model, and is diffed against the sealed promises. Answered sessions are cancelled to free the slot.
+Stop watching deletes the schedules.
+
 Agents are read-only: no basket, no login, no forms. You can watch, steer or stop each one.
 
 ## Run

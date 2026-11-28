@@ -262,7 +262,9 @@ function render(rec,sealed,diff){
       ${diff.letter?`<div class="panel"><div class="k">Your complaint, drafted from sealed facts</div><textarea id="letter">${esc(diff.letter)}</textarea>
       <div class="btns"><button class="ghost" onclick="navigator.clipboard.writeText($('#letter').value)">Copy</button></div></div>`:""}`;
   }
+  side+=`<div class="panel" id="watch"><div class="k">Watch · H Schedules</div><div style="color:var(--soft)">Loading…</div></div>`;
   $("#result").innerHTML=`<div class="out">${paper(rec,sealed)}<div class="side">${side}</div></div>`;
+  loadWatch(rec.id);
   $("#result").classList.remove("hidden");
   const sp=$("#speak");
   if(sp)sp.onclick=async()=>{
@@ -276,6 +278,32 @@ function render(rec,sealed,diff){
   };
   $("#result").scrollIntoView({behavior:"smooth"});
 }
+let watchTimer=null;
+async function loadWatch(id){
+  clearTimeout(watchTimer);
+  const el=$("#watch"); if(!el)return;
+  let j; try{const r=await fetch("/api/watch/"+id); j=await r.json(); if(!r.ok)throw new Error(j.detail);}catch(e){el.innerHTML=`<div class="k">Watch · H Schedules</div><div style="color:#ff8a7a">${esc(e.message||"unavailable")}</div>`;return;}
+  if(!j.watching){
+    el.innerHTML=`<div class="k">Watch · H Schedules</div>
+      <p style="color:var(--soft)">Let H re-read these pages on its own timer (every 15 minutes, 6 times), even with this app closed. You can stop it any time.</p>
+      <div class="btns"><button onclick="startWatch('${esc(id)}')">Watch this receipt</button></div>`;
+    return;
+  }
+  const d=j.diff, words={broken:"Promise broken",changed:"Something changed",kept:"Promises kept",partial:"Partly checked",unchecked:"Waiting for first look"};
+  const probes=Object.entries(j.probes).map(([k,p])=>{
+    const last=(p.runs||[])[0]; const ans=j.answered_at[k];
+    return `<tr><td>${esc(PROBES[k]||k)}</td><td>${p.sessions_created??"?"} run(s)</td><td>${ans?"answered "+esc(ans.slice(11,16)):(last?esc(last.status)+(last.answered===false?" · reading…":""):"queued")}</td><td>${p.next_run?"next "+esc(p.next_run.slice(11,16)):(p.paused?"paused":"done")}</td></tr>`;}).join("");
+  el.innerHTML=`<div class="k">Watching · H Schedules · ${esc(j.watch.cron)} × ${esc(j.watch.repeats)}</div>
+    <div class="verdict v-${esc(d.verdict)}" style="font-size:30px">${words[d.verdict]||esc(d.verdict)}</div>
+    <div style="color:var(--soft);font:13px 'IBM Plex Mono'">${d.worse} worse for you · ${d.changed} changed · ${d.unchecked} not yet re-read · updated ${esc(d.checked_at.slice(11,16))}</div>
+    <table><tr><th>Agent</th><th>Runs</th><th>Latest</th><th>Timer</th></tr>${probes}</table>
+    ${d.worse?`<table><tr><th>Promise</th><th>Then</th><th>Now</th><th></th></tr>${d.rows.filter(r=>r.status!=="same").map(r=>`<tr><td>${esc(r.label)}</td><td>${esc(r.then)}</td><td>${esc(r.now)}</td><td class="st ${esc(r.status)}">${esc(r.status)}</td></tr>`).join("")}</table>`:""}
+    <div class="btns"><button class="ghost" onclick="stopWatch('${esc(id)}')">Stop watching</button></div>`;
+  watchTimer=setTimeout(()=>loadWatch(id),20000);
+}
+async function startWatch(id){const el=$("#watch"); el.innerHTML=`<div class="k">Watch · H Schedules</div><div style="color:var(--soft)">Creating schedules…</div>`;
+  const r=await fetch("/api/watch/"+id,{method:"POST"}); if(!r.ok){const j=await r.json(); el.innerHTML=`<div style="color:#ff8a7a">${esc(j.detail)}</div>`; return;} loadWatch(id);}
+async function stopWatch(id){const r=await fetch("/api/watch/"+id,{method:"DELETE"}); if(!r.ok){const j=await r.json(); $("#watch").insertAdjacentHTML("beforeend",`<div style="color:#ff8a7a">${esc(j.detail)}</div>`); return;} loadWatch(id);}
 async function shop(v){const r=await fetch("/api/demo-shop"+(v?"/"+v:""),{method:v?"POST":"GET"}); $("#dv").textContent=(await r.json()).version;}
 if(new URLSearchParams(location.search).has("demo")){$("#demo").classList.remove("hidden"); shop();}
 loadSaved();
