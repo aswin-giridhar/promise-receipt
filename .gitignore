@@ -3,3 +3,7 @@
 __pycache__/
 *.pyc
 logs/
+video/seg_raw/
+video/*.webm
+video/seg_*.mp4
+video/chk_*

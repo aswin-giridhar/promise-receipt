@@ -1,0 +1,161 @@
+{
+  "receipt_id": "a71eadba5511",
+  "verdict": "changed",
+  "rows": [
+    {
+      "probe": "product",
+      "field": "price_gbp",
+      "label": "Price",
+      "status": "missing_now",
+      "then": "\u00a355.00",
+      "now": "not stated"
+    },
+    {
+      "probe": "product",
+      "field": "delivery_cost_gbp",
+      "label": "Delivery cost",
+      "status": "changed",
+      "then": "not stated",
+      "now": "free"
+    },
+    {
+      "probe": "product",
+      "field": "delivery_promise",
+      "label": "Delivery promise",
+      "status": "reworded",
+      "then": "Home delivery to SW1A 1AA (shown as \"Available\")",
+      "now": "Home delivery to SW1A 1AA"
+    },
+    {
+      "probe": "product",
+      "field": "in_stock",
+      "label": "In stock",
+      "status": "same",
+      "then": "yes",
+      "now": "yes"
+    },
+    {
+      "probe": "returns",
+      "field": "returns_days",
+      "label": "Returns window",
+      "status": "same",
+      "then": "365 days",
+      "now": "365 days"
+    },
+    {
+      "probe": "returns",
+      "field": "free_returns",
+      "label": "Free returns",
+      "status": "missing_now",
+      "then": "yes",
+      "now": "not stated"
+    },
+    {
+      "probe": "returns",
+      "field": "return_cost_gbp",
+      "label": "Return cost",
+      "status": "missing_now",
+      "then": "free",
+      "now": "not stated"
+    },
+    {
+      "probe": "returns",
+      "field": "policy_last_updated",
+      "label": "Returns policy date",
+      "status": "missing_now",
+      "then": "Not explicitly stated on the policy page",
+      "now": "not stated"
+    },
+    {
+      "probe": "terms",
+      "field": "guarantee_years",
+      "label": "Guarantee",
+      "status": "changed",
+      "then": "not stated",
+      "now": "1 year"
+    },
+    {
+      "probe": "terms",
+      "field": "cancellation_days",
+      "label": "Cancellation right",
+      "status": "same",
+      "then": "14 days",
+      "now": "14 days"
+    },
+    {
+      "probe": "terms",
+      "field": "terms_last_updated",
+      "label": "Terms date",
+      "status": "same",
+      "then": "01/06/2025",
+      "now": "01/06/2025"
+    }
+  ],
+  "worse": 0,
+  "changed": 2,
+  "unchecked": 4,
+  "checked_at": "2026-11-28 15:20:17 GMT Standard Time",
+  "evidence_now": {
+    "returns": {
+      "sha256": "6b998feaedc0303405e7f4326eada613231124080af8d4427989a5ad31d37941",
+      "bytes": 584454
+    },
+    "terms": {
+      "sha256": "58b8d602eb5d43b06462d14c72fb3c9fc647c9d754523075ea1ed99eee336323",
+      "bytes": 136042
+    },
+    "product": {
+      "sha256": "8b2e1afbe8a18a2aa98375e860be8f68d933c98a6c7ccf2be18934be2ac74022",
+      "bytes": 219075
+    }
+  },
+  "now": {
+    "product": {
+      "product_name": "BILLY Bookcase, white, 80x28x202 cm",
+      "seller": "IKEA (UK)",
+      "price_gbp": null,
+      "was_price_gbp": null,
+      "in_stock": true,
+      "delivery_promise": "Home delivery to SW1A 1AA",
+      "delivery_cost_gbp": 0.0,
+      "other_claims": [
+        "In stock at IKEA Oxford Street",
+        "Open until 21:00",
+        "Click and collect at IKEA Oxford Street",
+        "It's OK to change your mind \u2014 Return within 365 days for a full refund*",
+        "Finance Available, T&Cs apply",
+        "Collect 11 points with IKEA Family. Pay with IKEA Family credit card and collect double points for every \u00a35 spent",
+        "Have your BILLY professionally assembled for \u00a320.60*. *Assembly service starts from \u00a333"
+      ],
+      "key_quote": "\u00a355",
+      "evidence_url": "",
+      "summary": "Product page for BILLY Bookcase, white, 80x28x202 cm at \u00a355, in stock at IKEA Oxford Street, with home delivery available to SW1A 1AA."
+    },
+    "returns": {
+      "returns_days": 365,
+      "free_returns": null,
+      "return_cost_gbp": null,
+      "refund_method": "Refunds issued back to the payment type used to make the purchase; if no proof of purchase, refunded to a refund card. Opened/assembled items only refunded to a refund card.",
+      "exclusions": [
+        "Items considered used (with modifications or cosmetic imperfections); custom-made products; food products; appliances that have already been installed; perishable products (cut flowers or plants)"
+      ],
+      "policy_last_updated": "",
+      "key_quote": "You can return most* unopened IKEA products within 365 days for a full refund\u2014 no rush.",
+      "evidence_url": "https://www.ikea.com/gb/en/customer-service/returns-claims/return-policy/",
+      "summary": "IKEA's UK return policy offers 365 days to return most products, with refunds issued to the original payment method (or a refund card if no proof of purchase or if the item is opened/assembled). Exclusions include custom-made, food, and installed appliance products. No explicit return shipping cost is stated on this page."
+    },
+    "terms": {
+      "guarantee_years": 1.0,
+      "price_promise": "",
+      "cancellation_days": 14,
+      "terms_last_updated": "01/06/2025",
+      "key_quotes": [
+        "You can cancel your whole order up until 14 days after the delivery date and we will provide you with a full refund (including the basic delivery charge).",
+        "Items can be returned within 365 days of making your purchase or receiving your delivery.",
+        "Date updated: 01/06/2025"
+      ],
+      "evidence_url": "https://www.ikea.com/gb/en/customer-service/terms-conditions/general-terms-and-conditions-pubf0169731/",
+      "summary": "IKEA offers 14-day online order cancellation, 365-day returns, no price-match promise found, and terms last updated 01/06/2025; the BILLY bookcase has no specific extended guarantee listed (standard IKEA furniture guarantee is 1 year)."
+    }
+  }
+}

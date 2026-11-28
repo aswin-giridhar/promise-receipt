@@ -1,0 +1,7 @@
+file 'seg_hook.mp4'
+file 'seg_agents.mp4'
+file 'seg_receipt.mp4'
+file 'seg_diff.mp4'
+file 'seg_letter.mp4'
+file 'seg_watch.mp4'
+file 'seg_close.mp4'

@@ -1,0 +1,9 @@
+[
+ ["hook", "Every shop gives you a receipt for what you paid. None gives you one for what it promised. The delivery date slips, the free returns suddenly cost six pounds fifty, the guarantee shrinks, and you can't prove what the website said on the day you bought."],
+ ["agents", "Promise Receipt fixes that. Paste a product page, and three H computer-use agents open the real site in parallel. One reads the product page, one finds the returns policy, one digs out the terms of sale. You can watch them live, steer them, or stop them."],
+ ["receipt", "Every promise comes back as a typed field, with the exact sentence and the page it came from. Here's IKEA: fifty-five pounds, three hundred and sixty-five day free returns, fourteen days to cancel. The screenshots are hashed, and the receipt is sealed together with the H session IDs."],
+ ["diff", "Now the shop moves the goalposts. This is our clearly labelled demo shop. Press check, and the agents go back to the exact pages they quoted. Code, not the AI, compares then and now. The price went up, delivery is no longer free, returns were cut from sixty days to fourteen, and the guarantee from three years to one. Six promises worse, and no false alarms."],
+ ["letter", "Your complaint letter is already drafted, built only from the sealed facts."],
+ ["watch", "And you don't have to remember to check. Press watch, and H Schedules sends the agents back every fifteen minutes, even with this app closed. The receipt watches itself."],
+ ["close", "Promise Receipt. Keep the receipt for the promise."]
+]
