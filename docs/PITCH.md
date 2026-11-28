@@ -14,8 +14,8 @@
 > Promise Receipt does. Paste a product page before you buy. Three H computer-use agents open the real site in
 > parallel: one reads the product page, one finds the returns policy, one finds the terms of sale. You watch them
 > live, and you can steer or stop them. Each promise comes back as a typed field, with the exact sentence and the
-> page it came from. The screenshots are hashed, and the whole thing is sealed with SHA-256. Change one character
-> and the seal breaks.
+> page it came from. The screenshots are hashed and the receipt is sealed with SHA-256, alongside the IDs of the H
+> agent sessions that read the pages: an independent record of the runs held by a third party.
 >
 > *(demo: capture)*
 >
@@ -45,7 +45,8 @@
    three hashed screenshots, "seal intact".
 3. Switch to the demo shop. Open the recorded **Hearth & Kettle** receipt (captured when the shop was honest).
    Press **move the goalposts** (price £89→£109, free 60-day returns→14 days paid, 3-year→1-year guarantee).
-4. Open the recorded check: **Promise broken**, a then-vs-now table, the letter. Press **Hear it**.
+4. Open the recorded check (a real run against the shop after the switch, 14:31): **Promise broken**, 6 promises
+   worse (price, delivery, returns window, free returns, return cost, guarantee), 0 false alarms. Show the letter.
 5. If the live IKEA capture finished, show it sealed. If not: "it takes as long as a careful customer would."
 
 ## Likely Q&A
@@ -53,12 +54,17 @@
 - **"Isn't this just a screenshot?"** A screenshot is one page and proves nothing about when it was taken or
   whether it was edited. The receipt is three pages found by navigating, typed, quoted, hashed and sealed, and it
   can be re-checked automatically.
-- **"Is the hash legally binding?"** No. It proves the receipt has not been edited since capture. Proving *when*
-  needs a trusted timestamp (RFC 3161 or a public transparency log); that is the next step and a few lines.
+- **"Your hash is self-made. Why would a retailer believe it?"** Alone, it only shows the receipt is internally
+  consistent: whoever holds it could recompute it. The independent part is the H session record of each run, held by H.
+  Anchoring the hash with a trusted timestamp (RFC 3161 or OpenTimestamps) is the next step; we haven't built it.
 - **"The agent could misread the page."** Every field carries the verbatim quote and the page URL, and unverified
   agents are shown as not checked, never as changes. Wording differences between runs are "reworded" and never
   count as a broken promise; only numbers and yes/no facts do.
 - **"Why a demo shop?"** Real retailers don't change their returns policy on cue. The shop is fictional, labelled
   on every page, and the IKEA receipt shows the same pipeline on a real site.
-- **"Who pays?"** Shoppers free (browser button at checkout). Card issuers and chargeback/consumer-claims firms
-  pay for evidence that wins disputes. Retailers could use it on themselves for promise consistency across pages.
+- **"Isn't this ProofSnap / the Wayback Machine?"** Those capture a page you point them at. Promise Receipt finds the
+  returns and terms pages itself, turns every promise into a typed, quoted field, re-checks them, and says which changes
+  are worse for you. Wayback gives an independent timestamp, which is why anchoring is our next step.
+- **"Who pays?"** Shoppers free, as a button at checkout. Claims and chargeback firms are a hypothesis we haven't tested.
+- **"What if the agent can't re-read a page?"** That row shows as not found now and the verdict becomes "Partly checked".
+  A blank re-read never counts as a broken promise, and a letter is only drafted when something got worse.

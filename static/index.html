@@ -80,7 +80,7 @@ table{width:100%;border-collapse:collapse;font:13px "IBM Plex Mono";margin-top:1
 td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:500;color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 .st{font-weight:600;text-transform:uppercase;font-size:11px}
-.st.worse{color:#ff8a7a}.st.better{color:#7fd39b}.st.changed{color:var(--accent)}.st.same{color:var(--soft)}.st.reworded{color:#8fb7ff}.st.unchecked{color:#777}
+.st.worse{color:#ff8a7a}.st.better{color:#7fd39b}.st.changed{color:var(--accent)}.st.same{color:var(--soft)}.st.missing_now{color:#999}.st.updated{color:var(--accent)}.v-partial{color:#8fb7ff}.st.reworded{color:#8fb7ff}.st.unchecked{color:#777}
 textarea{width:100%;min-height:220px;background:#151a18;color:#eef1ef;border:1px solid var(--line);font:13px/1.5 "IBM Plex Mono";padding:12px;margin-top:10px}
 .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .hidden{display:none}
@@ -248,10 +248,11 @@ function render(rec,sealed,diff){
   if(!diff){
     side=`<div class="panel"><div class="k">Sealed</div><div class="verdict v-kept">Receipt #${esc(rec.id)}</div>
       <p style="color:var(--soft)">Keep this. If the price, delivery, returns window, guarantee or terms change before your order arrives, check it again and Promise Receipt will show exactly what moved.</p>
+      ${(rec.evidence_missing||[]).length?`<p style="color:#ff8a7a;font:13px 'IBM Plex Mono'">No screenshot stored for: ${rec.evidence_missing.map(esc).join(", ")}</p>`:""}
       ${(rec.unverified||[]).length?`<p style="color:#ff8a7a;font:13px 'IBM Plex Mono'">Not verified: ${rec.unverified.map(esc).join(", ")}</p>`:""}
       <div class="btns"><button onclick="checkNow('${esc(rec.id)}')">Check now</button></div></div>`;
   }else{
-    const words={broken:"Promise broken",changed:"Something changed",kept:"Promises kept",unchecked:"Could not check"};
+    const words={broken:"Promise broken",changed:"Something changed",kept:"Promises kept",partial:"Partly checked",unchecked:"Could not check"};
     side=`<div class="panel"><div class="k">Checked ${esc(diff.checked_at)}</div>
       <div class="verdict v-${esc(diff.verdict)}">${words[diff.verdict]||esc(diff.verdict)}</div>
       <div style="color:var(--soft);font:13px 'IBM Plex Mono'">${diff.worse} worse for you · ${diff.changed} changed · ${diff.unchecked} not checked</div>

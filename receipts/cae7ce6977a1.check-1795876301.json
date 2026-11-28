@@ -1,0 +1,164 @@
+{
+  "receipt_id": "cae7ce6977a1",
+  "verdict": "broken",
+  "rows": [
+    {
+      "probe": "product",
+      "field": "price_gbp",
+      "label": "Price",
+      "status": "worse",
+      "then": "\u00a389.00",
+      "now": "\u00a3109.00"
+    },
+    {
+      "probe": "product",
+      "field": "delivery_cost_gbp",
+      "label": "Delivery cost",
+      "status": "worse",
+      "then": "free",
+      "now": "\u00a34.95"
+    },
+    {
+      "probe": "product",
+      "field": "delivery_promise",
+      "label": "Delivery promise",
+      "status": "reworded",
+      "then": "Free next-day delivery if you order by 8pm.",
+      "now": "Delivery \u00a34.95, arrives in 3-5 working days."
+    },
+    {
+      "probe": "product",
+      "field": "in_stock",
+      "label": "In stock",
+      "status": "same",
+      "then": "yes",
+      "now": "yes"
+    },
+    {
+      "probe": "returns",
+      "field": "returns_days",
+      "label": "Returns window",
+      "status": "worse",
+      "then": "60 days",
+      "now": "14 days"
+    },
+    {
+      "probe": "returns",
+      "field": "free_returns",
+      "label": "Free returns",
+      "status": "worse",
+      "then": "yes",
+      "now": "no"
+    },
+    {
+      "probe": "returns",
+      "field": "return_cost_gbp",
+      "label": "Return cost",
+      "status": "worse",
+      "then": "free",
+      "now": "\u00a36.50"
+    },
+    {
+      "probe": "returns",
+      "field": "policy_last_updated",
+      "label": "Returns policy date",
+      "status": "updated",
+      "then": "1 September 2026",
+      "now": "28 November 2026"
+    },
+    {
+      "probe": "terms",
+      "field": "guarantee_years",
+      "label": "Guarantee",
+      "status": "worse",
+      "then": "3 years",
+      "now": "1 year"
+    },
+    {
+      "probe": "terms",
+      "field": "cancellation_days",
+      "label": "Cancellation right",
+      "status": "same",
+      "then": "14 days",
+      "now": "14 days"
+    },
+    {
+      "probe": "terms",
+      "field": "price_promise",
+      "label": "Price promise",
+      "status": "same",
+      "then": "if you find the same kettle cheaper at a UK retailer within 7 days, we will refund the difference.",
+      "now": "if you find the same kettle cheaper at a UK retailer within 7 days, we will refund the difference."
+    },
+    {
+      "probe": "terms",
+      "field": "terms_last_updated",
+      "label": "Terms date",
+      "status": "updated",
+      "then": "1 September 2026",
+      "now": "28 November 2026"
+    }
+  ],
+  "worse": 6,
+  "changed": 6,
+  "unchecked": 0,
+  "checked_at": "2026-11-28 14:31:41 GMT Standard Time",
+  "evidence_now": {
+    "returns": {
+      "sha256": "ee66770c1e4b56ed0900b7fdfed2ec50ed9f3c8eadaad9c0f545389bb4bde2d4",
+      "bytes": 50786
+    },
+    "product": {
+      "sha256": "24835d82001ce00733524550d961d2a44e047e0285b6bb85cb6647268c9ba257",
+      "bytes": 53330
+    },
+    "terms": {
+      "sha256": "48f0a12cf24066a61154f6a82a7c30220b9173d67443ed6c83e91da0bab29a6d",
+      "bytes": 57843
+    }
+  },
+  "now": {
+    "product": {
+      "product_name": "Copper Whistling Kettle 1.8L",
+      "seller": "Hearth & Kettle",
+      "price_gbp": 109.0,
+      "was_price_gbp": 119.0,
+      "in_stock": true,
+      "delivery_promise": "Delivery \u00a34.95, arrives in 3-5 working days.",
+      "delivery_cost_gbp": 4.95,
+      "other_claims": [
+        "1-year Hearth & Kettle guarantee. Returns accepted within 14 days."
+      ],
+      "key_quote": "Delivery \u00a34.95, arrives in 3-5 working days.",
+      "evidence_url": "https://wanted-conference-gardening-gallery.trycloudflare.com/",
+      "summary": "Product page for Copper Whistling Kettle 1.8L from Hearth & Kettle, priced at \u00a3109.00 (was \u00a3119.00), in stock with delivery at \u00a34.95 arriving in 3-5 working days, plus a 1-year guarantee and 14-day returns."
+    },
+    "returns": {
+      "returns_days": 14,
+      "free_returns": false,
+      "return_cost_gbp": 6.5,
+      "refund_method": "Original payment method",
+      "exclusions": [
+        "Personalised items and opened descaler sachets cannot be returned."
+      ],
+      "policy_last_updated": "28 November 2026",
+      "key_quote": "You can return any item within 14 days of delivery for a full refund to your original payment method.",
+      "evidence_url": "https://wanted-conference-gardening-gallery.trycloudflare.com/returns",
+      "summary": "Trycloudflare (Hearth & Kettle) returns policy: 14-day returns window, returns are not free (\u00a36.50 postage deducted), refunds to original payment method, exclusions are personalised items and opened descaler sachets, last updated 28 November 2026."
+    },
+    "terms": {
+      "guarantee_years": 1.0,
+      "price_promise": "if you find the same kettle cheaper at a UK retailer within 7 days, we will refund the difference.",
+      "cancellation_days": 14,
+      "terms_last_updated": "28 November 2026",
+      "key_quotes": [
+        "All kettles carry a 1-year Hearth & Kettle guarantee against manufacturing defects.",
+        "You may cancel an online order within 14 days of delivery under the Consumer Contracts Regulations.",
+        "Price promise: if you find the same kettle cheaper at a UK retailer within 7 days, we will refund the difference."
+      ],
+      "evidence_url": "https://wanted-conference-gardening-gallery.trycloudflare.com/terms",
+      "summary": "Hearth & Kettle (TryCloudflare demo shop) terms: 1-year guarantee, 14-day cancellation, price-match promise, last updated 28 November 2026."
+    }
+  },
+  "letter": "To Trycloudflare customer services,\n\nOn 2026-11-28 14:28:53 GMT Standard Time I viewed Copper Whistling Kettle 1.8L at https://wanted-conference-gardening-gallery.trycloudflare.com/.\nAt that time your website promised the following. When checked again on 2026-11-28 14:31:41 GMT Standard Time, it said something different:\n\n- Price: then \u00a389.00; now \u00a3109.00.\n- Delivery cost: then free; now \u00a34.95.\n- Returns window: then 60 days; now 14 days.\n- Free returns: then yes; now no.\n- Return cost: then free; now \u00a36.50.\n- Guarantee: then 3 years; now 1 year.\n\nI made my decision on the terms shown at the time and ask you to honour them.\nEvidence: receipt cae7ce6977a18557 (SHA-256 cae7ce6977a18557adcbf786c36d7a4fbf19549170c9f5be4c9dc65b5b6b3453), with page captures and verbatim quotes recorded at the time.\n\nYours faithfully,"
+}

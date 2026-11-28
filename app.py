@@ -241,7 +241,7 @@ def run_probe(job: Job, key: str) -> None:
 def save_evidence(job: Job) -> Dict[str, Any]:
     """Store each probe's last screenshot content-addressed by its SHA-256 (the hash is the filename)."""
     out: Dict[str, Any] = {}
-    for key, src in job.last_shot.items():
+    for key, src in job.last_shot.items():  # missing ones are recorded by the caller, not dropped silently
         try:
             b = fetch_image(src)
         except Exception as exc:
@@ -267,8 +267,11 @@ def run_job(job: Job) -> None:
                 job.emit({"type": "failed", "error": "No agent returned a verified answer, so there is nothing to seal."})
             else:
                 rec = {
+                    "seal_v": 2,
                     "url": job.url, "domain": job.domain, "name": job.name,
                     "captured_at": now(), "agent": AGENT,
+                    "captured_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "evidence_missing": sorted(k for k in promises if k not in evidence),
                     "promises": promises,
                     "evidence": evidence,
                     "unverified": sorted(k for k in PROBES if k not in promises),
@@ -285,7 +288,7 @@ def run_job(job: Job) -> None:
             diff["checked_at"] = checked_at
             diff["evidence_now"] = evidence
             diff["now"] = {k: r.get("finding") for k, r in job.results.items() if r.get("status") == "done"}
-            if diff["verdict"] in ("broken", "changed"):
+            if diff["worse"] > 0:  # a letter only when something got worse for the customer
                 diff["letter"] = dispute_letter(rec, diff, checked_at)
             record = {"receipt_id": rec["id"], **diff}
             (RECEIPTS / f"{rec['id']}.check-{int(time.time())}.json").write_text(json.dumps(record, indent=2, default=str), encoding="utf-8")

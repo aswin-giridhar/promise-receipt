@@ -11,7 +11,13 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-SEALED_KEYS = ("url", "domain", "captured_at", "agent", "promises", "evidence")
+SEALED_KEYS = {
+    1: ("url", "domain", "captured_at", "agent", "promises", "evidence"),
+    # v2 also seals the H session ids (an independent third-party record of the runs), the display name,
+    # which probes were unverified, which screenshots could not be stored, and a UTC timestamp.
+    2: ("seal_v", "url", "domain", "name", "captured_at", "captured_at_utc", "agent", "promises", "evidence",
+        "evidence_missing", "unverified", "sessions"),
+}
 
 
 def canonical(obj: Any) -> bytes:
@@ -23,7 +29,7 @@ def sha256(b: bytes) -> str:
 
 
 def seal(receipt: Dict[str, Any]) -> str:
-    body = {k: receipt.get(k) for k in SEALED_KEYS}
+    body = {k: receipt.get(k) for k in SEALED_KEYS[receipt.get("seal_v", 1)]}
     return sha256(canonical(body))
 
 
@@ -44,11 +50,11 @@ FIELDS: List[Tuple[str, str, str, str, Optional[str]]] = [
     ("returns", "returns_days", "Returns window", "days", "down"),
     ("returns", "free_returns", "Free returns", "bool", "false"),
     ("returns", "return_cost_gbp", "Return cost", "money", "up"),
-    ("returns", "policy_last_updated", "Returns policy date", "text", None),
+    ("returns", "policy_last_updated", "Returns policy date", "date", None),
     ("terms", "guarantee_years", "Guarantee", "years", "down"),
     ("terms", "cancellation_days", "Cancellation right", "days", "down"),
     ("terms", "price_promise", "Price promise", "text", None),
-    ("terms", "terms_last_updated", "Terms date", "text", None),
+    ("terms", "terms_last_updated", "Terms date", "date", None),
 ]
 
 
@@ -98,10 +104,17 @@ def compare(old_promises: Dict[str, Any], new_results: Dict[str, Any]) -> Dict[s
         n_ok = n_res.get("status") == "done"
         old = (old_promises.get(probe) or {}).get(field)
         new = ((n_res.get("finding") or {}).get(field)) if n_ok else None
+        blank_old, blank_new = old is None or old == "", new is None or new == ""
         if not (o_ok and n_ok):
             status = "unchecked"
-        elif (old is None or old == "") and (new is None or new == ""):
+        elif blank_old and blank_new:
             status = "absent"
+        elif blank_new:
+            # A blocked or dead page re-read as nulls is not evidence the promise changed.
+            status = "missing_now"
+        elif kind == "date":
+            # A new 'last updated' date is a real signal, but not itself a broken promise.
+            status = "same" if _norm_text(old) == _norm_text(new) else "updated"
         elif kind == "text":
             # Two agent runs paraphrase; wording alone never drives the verdict. Shown so a human can read both.
             status = "same" if _norm_text(old) == _norm_text(new) else "reworded"
@@ -116,13 +129,15 @@ def compare(old_promises: Dict[str, Any], new_results: Dict[str, Any]) -> Dict[s
                      "then": fmt(kind, old), "now": fmt(kind, new) if n_ok else "not checked"})
     worse = [r for r in rows if r["status"] == "worse"]
     changed = [r for r in rows if r["status"] in ("worse", "better", "changed")]
-    unchecked = [r for r in rows if r["status"] == "unchecked"]
+    unchecked = [r for r in rows if r["status"] in ("unchecked", "missing_now")]
     if worse:
         verdict = "broken"
     elif changed:
         verdict = "changed"
     elif unchecked and len(unchecked) == len(rows):
         verdict = "unchecked"
+    elif unchecked:
+        verdict = "partial"  # never claim "kept" for promises we could not re-read
     else:
         verdict = "kept"
     return {"verdict": verdict, "rows": rows, "worse": len(worse), "changed": len(changed), "unchecked": len(unchecked)}
