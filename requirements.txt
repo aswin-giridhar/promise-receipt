@@ -1,0 +1,7 @@
+hai-agents[cli]
+elevenlabs
+python-dotenv
+fastapi
+uvicorn
+httpx
+pydantic>=2

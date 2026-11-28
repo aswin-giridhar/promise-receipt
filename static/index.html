@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promise Receipt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1d2321; --bg2:#262e2b; --paper:#fbfaf5; --ink:#1b1b18; --muted:#77756c; --rule:#d9d6cb;
+  --worse:#c0362c; --better:#2c7a4b; --changed:#b7791f; --accent:#e8c547; --line:#3a4440; --soft:#b9c2bd;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#eef1ef;font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 90px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.logo{font:600 14px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase}
+.logo span{color:var(--accent)}
+.tag{font:12px "IBM Plex Mono";color:var(--soft)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;padding:46px 0 26px;align-items:end}
+h1{font:400 clamp(42px,6.4vw,80px)/.98 "Fraunces",serif;margin:0;letter-spacing:-.015em}
+h1 em{color:var(--accent);font-style:italic}
+.lede{color:var(--soft);font-size:18px;max-width:50ch}
+form{display:flex;margin-top:22px;border:1.5px solid #eef1ef}
+input[type=text]{flex:1;min-width:0;border:0;background:transparent;color:#fff;padding:15px 16px;font:15px "IBM Plex Mono";outline:none}
+button{font:600 13px "IBM Plex Mono";letter-spacing:.06em;text-transform:uppercase;border:0;background:var(--accent);color:#1b1b18;padding:0 20px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor;padding:6px 10px;font-size:11px}
+.how{border-left:2px solid var(--accent);padding-left:18px;font-size:14px;color:var(--soft)}
+.how ol{margin:6px 0 0;padding-left:18px}.how li{margin:4px 0}
+.err{color:#ff8a7a;font:13px "IBM Plex Mono";margin-top:10px}
+h2{font:400 28px "Fraunces";margin:34px 0 12px}
+/* saved receipts */
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.stub{background:var(--bg2);border:1px solid var(--line);padding:12px 14px;font:13px "IBM Plex Mono";display:flex;flex-direction:column;gap:6px}
+.stub b{font:500 15px "IBM Plex Sans";color:#fff}
+.stub .row{display:flex;gap:8px;margin-top:4px}
+/* probes */
+.probes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.probe{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;min-height:360px}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ph h3{margin:0;font:400 20px "Fraunces"}
+.pill{font:600 10px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.08em;padding:3px 7px;border:1px solid currentColor}
+.pill.running{color:#8fb7ff}.pill.done{color:#7fd39b}.pill.error,.pill.unverified{color:#ff8a7a}.pill.queued,.pill.starting{color:var(--soft)}
+.pill.running::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.screen{aspect-ratio:16/10;background:#151a18;display:grid;place-items:center;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.screen .ph0{font:12px "IBM Plex Mono";color:var(--soft)}
+.screen .step{position:absolute;left:6px;bottom:6px;background:#000;color:#fff;font:11px "IBM Plex Mono";padding:2px 6px}
+.feed{flex:1;padding:8px 12px;font:12px/1.45 "IBM Plex Mono";color:var(--soft);overflow:auto;max-height:140px}
+.feed div{padding:2px 0;border-bottom:1px dotted var(--line)}
+.feed .you{color:var(--accent)}
+.ctrl{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.ctrl input{flex:1;min-width:0;border:1px solid var(--line);background:#151a18;color:#fff;padding:6px 8px;font:13px "IBM Plex Sans"}
+.ctrl a{font:12px "IBM Plex Mono";color:var(--soft);align-self:center}
+/* the receipt */
+.out{display:grid;grid-template-columns:420px 1fr;gap:28px;margin-top:30px;align-items:start}
+.paper{background:var(--paper);color:var(--ink);font:13px/1.5 "IBM Plex Mono";padding:26px 24px 30px;position:relative;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x;padding-bottom:40px}
+.paper .c{text-align:center}
+.paper h4{font:600 18px "IBM Plex Mono";letter-spacing:.2em;margin:0}
+.paper .dash{border-top:1px dashed #9a978c;margin:12px 0}
+.paper .kv{display:flex;justify-content:space-between;gap:10px}
+.paper .kv span:last-child{text-align:right;font-weight:600}
+.paper q{display:block;font-style:italic;color:#4a4840;margin:4px 0 8px;quotes:"“" "”"}
+.paper .small{font-size:11px;color:var(--muted);word-break:break-all}
+.paper a{color:var(--ink)}
+.paper .seal{display:inline-block;border:2px solid var(--better);color:var(--better);padding:3px 9px;font-weight:600;transform:rotate(-3deg);margin-top:8px}
+.paper .seal.bad{border-color:var(--worse);color:var(--worse)}
+.shots{display:flex;gap:6px;margin-top:6px}
+.shots img{width:31%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--rule)}
+.side{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--bg2);border:1px solid var(--line);padding:18px}
+.panel .k{font:600 11px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.verdict{font:400 40px/1.05 "Fraunces";margin:6px 0 4px}
+.v-broken{color:#ff8a7a}.v-kept{color:#7fd39b}.v-changed{color:var(--accent)}.v-unchecked{color:var(--soft)}
+table{width:100%;border-collapse:collapse;font:13px "IBM Plex Mono";margin-top:10px}
+td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.st{font-weight:600;text-transform:uppercase;font-size:11px}
+.st.worse{color:#ff8a7a}.st.better{color:#7fd39b}.st.changed{color:var(--accent)}.st.same{color:var(--soft)}.st.reworded{color:#8fb7ff}.st.unchecked{color:#777}
+textarea{width:100%;min-height:220px;background:#151a18;color:#eef1ef;border:1px solid var(--line);font:13px/1.5 "IBM Plex Mono";padding:12px;margin-top:10px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.hidden{display:none}
+@media (max-width:920px){.hero,.out{grid-template-columns:1fr}.probes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">Promise<span>/</span>Receipt</div><div class="tag">H computer-use agents · sealed evidence</div></header>
+
+  <section class="hero">
+    <div>
+      <h1>You get a receipt for what you paid.<br>Get one for what they <em>promised</em>.</h1>
+      <p class="lede">Before you buy, three agents read the product page, the returns policy and the terms, and seal every promise with a quote and a screenshot. If the shop later moves the goalposts, check again: the diff and the complaint letter write themselves.</p>
+      <form id="f">
+        <input id="target" type="text" placeholder="Paste a product page URL" autocomplete="off" required>
+        <button id="go">Capture</button>
+      </form>
+      <div class="err" id="err"></div>
+      <div id="demo" class="hidden" style="margin-top:14px;font:12px 'IBM Plex Mono';color:var(--soft)">
+        Demo shop (fictional, ours): <b id="dv">?</b>
+        <button class="ghost" onclick="shop('before')">honest</button>
+        <button class="ghost" onclick="shop('after')">move the goalposts</button>
+      </div>
+    </div>
+    <div class="how">
+      <strong style="color:#fff">How it works</strong>
+      <ol>
+        <li>Agents browse the live site. Read-only: no basket, no login, no forms.</li>
+        <li>Watch them, steer them, or stop them.</li>
+        <li>Promises are typed fields with verbatim quotes; screenshots are hashed into a SHA-256 seal.</li>
+        <li>Checking later diffs then vs now in code, never by the AI.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="savedS" class="hidden"><h2>Your receipts</h2><div class="saved" id="saved"></div></section>
+  <section id="run" class="hidden"><h2 id="runT">Capturing…</h2><div class="probes" id="probes"></div></section>
+  <section id="result" class="hidden"></section>
+</div>
+
+<script>
+const PROBES={product:"What the page promises",returns:"What returns promise",terms:"What the terms promise"};
+const $=s=>document.querySelector(s);
+let job=null;
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function safeUrl(u){try{const x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x.href:""}catch(e){return ""}}
+function unq(s){return String(s??"").trim().replace(/^["'“‘]+|["'”’]+$/g,"")}
+function money(v){return v==null?"not stated":(+v===0?"free":"£"+(+v).toFixed(2))}
+
+async function loadSaved(){
+  try{
+    const list=await (await fetch("/api/receipts")).json();
+    $("#savedS").classList.toggle("hidden",!list.length);
+    $("#saved").innerHTML=list.map(r=>`<div class="stub">
+      <b>${esc(r.product||r.name)}</b>
+      <span>${esc(r.name)} · ${money(r.price)}</span>
+      <span style="color:var(--soft)">${esc(r.captured_at)} · #${esc(r.id)} ${r.sealed?"✓ sealed":"✗ seal broken"}</span>
+      <div class="row"><button class="ghost" onclick="openReceipt('${esc(r.id)}')">View</button><button class="ghost" onclick="checkNow('${esc(r.id)}')">Check now</button></div>
+    </div>`).join("");
+  }catch(e){}
+}
+
+let bootTimer=null;
+function cards(){
+  $("#probes").innerHTML=Object.entries(PROBES).map(([k,t])=>`
+    <div class="probe"><div class="ph"><h3>${t}</h3><span class="pill queued" id="s-${k}">queued</span></div>
+      <div class="screen" id="sc-${k}"><span class="ph0" data-boot="1">starting a cloud browser… <b class="el">0</b>s</span></div>
+      <div class="feed" id="fd-${k}"></div>
+      <div class="ctrl"><input id="in-${k}" placeholder="Steer this agent…"><button class="ghost" onclick="steer('${k}')">Send</button><button class="ghost" onclick="stopP('${k}')" title="Stop">■</button></div>
+      <div class="ctrl" id="lv-${k}" style="border-top:0;padding-top:0"></div></div>`).join("");
+  Object.keys(PROBES).forEach(k=>$("#in-"+k).addEventListener("keydown",e=>{if(e.key==="Enter")steer(k)}));
+  const t0=Date.now(); clearInterval(bootTimer);
+  bootTimer=setInterval(()=>{const els=document.querySelectorAll("[data-boot] .el"); if(!els.length){clearInterval(bootTimer);return;} els.forEach(e=>e.textContent=Math.round((Date.now()-t0)/1000));},1000);
+}
+function setStatus(k,s){const el=$("#s-"+k); if(el){el.className="pill "+s; el.textContent=s;}}
+function addLine(k,line,you){const fd=$("#fd-"+k); if(!fd)return; if(fd.lastElementChild&&fd.lastElementChild.textContent===line)return; const d=document.createElement("div"); if(you)d.className="you"; d.textContent=line; fd.appendChild(d); fd.scrollTop=fd.scrollHeight;}
+async function steer(k){const i=$("#in-"+k),text=i.value.trim(); if(!text||!job)return; i.value=""; const r=await fetch(`/api/job/${job}/probe/${k}/message`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text})}); if(!r.ok)addLine(k,"(agent not running)");}
+async function stopP(k){if(!job)return; await fetch(`/api/job/${job}/probe/${k}/stop`,{method:"POST"}); addLine(k,"You stopped this agent.",true);}
+
+function follow(j,title){
+  job=j.id; $("#result").classList.add("hidden"); $("#run").classList.remove("hidden"); $("#runT").textContent=title; cards();
+  $("#run").scrollIntoView({behavior:"smooth"});
+  const es=new EventSource(`/api/job/${j.id}/events`);
+  es.onmessage=m=>handle(JSON.parse(m.data));
+  es.addEventListener("end",()=>{es.close(); $("#go").disabled=false; loadSaved();});
+  es.onerror=()=>{$("#go").disabled=false;};
+}
+function handle(ev){
+  const k=ev.probe;
+  if(ev.type==="status")setStatus(k,ev.status);
+  else if(ev.type==="shot"){const src=ev.src.startsWith("http")?"/api/shot?u="+encodeURIComponent(ev.src):ev.src; $("#sc-"+k).innerHTML=`<img src="${esc(src)}" alt=""><span class="step">step ${ev.step}</span>`;}
+  else if(ev.type==="log")addLine(k,ev.line,ev.user);
+  else if((ev.type==="agent_view"||ev.type==="live")&&safeUrl(ev.url))$("#lv-"+k).innerHTML=`<a href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener">↗ watch live</a>`;
+  else if(ev.type==="result"){setStatus(k,ev.result.status); addLine(k, ev.result.finding?"✓ "+ev.result.finding.summary:"⚠ "+(ev.result.error||"no answer"));}
+  else if(ev.type==="receipt")render(ev.receipt,ev.sealed,null);
+  else if(ev.type==="diff")render(ev.receipt,ev.sealed,ev.diff);
+  else if(ev.type==="failed"){$("#err").textContent=ev.error;}
+}
+
+$("#f").onsubmit=async e=>{
+  e.preventDefault(); $("#err").textContent=""; const target=$("#target").value.trim(); if(!target)return;
+  $("#go").disabled=true;
+  try{const r=await fetch("/api/capture",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({target,name:/trycloudflare\.com/.test(target)?"Hearth & Kettle (demo shop)":undefined})});
+    const j=await r.json(); if(!r.ok)throw new Error(j.detail||"Failed to start"); follow(j,"Capturing what "+j.name+" promises");
+  }catch(err){$("#err").textContent=err.message; $("#go").disabled=false;}
+};
+async function checkNow(id){
+  $("#err").textContent="";
+  const r=await fetch("/api/check/"+id,{method:"POST"}); const j=await r.json();
+  if(!r.ok){$("#err").textContent=j.detail; return;}
+  follow(j,"Checking whether "+j.name+" still keeps its promises");
+}
+async function openReceipt(id){
+  const r=await fetch("/api/receipts/"+id); if(!r.ok)return; const j=await r.json();
+  $("#run").classList.add("hidden");
+  render(j.receipt,j.sealed,j.checks.length?j.checks[j.checks.length-1]:null);
+}
+
+function paper(rec,sealed){
+  const p=rec.promises||{}, pr=p.product||{}, rt=p.returns||{}, tm=p.terms||{};
+  const ev=rec.evidence||{};
+  const src=(u,label)=>safeUrl(u)?`<div class="small"><a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${label} ↗</a></div>`:"";
+  return `<div class="paper">
+    <div class="c"><h4>PROMISE RECEIPT</h4><div>${esc(rec.name)} · ${esc(rec.domain)}</div><div class="small">${esc(rec.captured_at)}</div></div>
+    <div class="dash"></div>
+    <div><b>${esc(pr.product_name||"Product")}</b></div>
+    ${pr.seller?`<div class="small">sold by ${esc(pr.seller)}</div>`:""}
+    <div class="dash"></div>
+    ${p.product?`
+    <div class="kv"><span>Price</span><span>${money(pr.price_gbp)}</span></div>
+    ${pr.was_price_gbp!=null?`<div class="kv"><span>Was</span><span>${money(pr.was_price_gbp)}</span></div>`:""}
+    <div class="kv"><span>Delivery</span><span>${money(pr.delivery_cost_gbp)}</span></div>
+    <div class="kv"><span>In stock</span><span>${pr.in_stock==null?"?":pr.in_stock?"yes":"no"}</span></div>
+    ${pr.delivery_promise?`<q>${esc(unq(pr.delivery_promise))}</q>`:""}
+    ${(pr.other_claims||[]).slice(0,3).map(c=>`<q>${esc(unq(c))}</q>`).join("")}
+    ${src(pr.evidence_url,"product page")}`:`<div class="small">product page: not verified</div>`}
+    <div class="dash"></div>
+    ${p.returns?`
+    <div class="kv"><span>Returns window</span><span>${rt.returns_days!=null?rt.returns_days+" days":"?"}</span></div>
+    <div class="kv"><span>Free returns</span><span>${rt.free_returns==null?"?":rt.free_returns?"yes":"no"}</span></div>
+    ${rt.key_quote?`<q>${esc(unq(rt.key_quote))}</q>`:""}
+    ${rt.policy_last_updated?`<div class="small">policy dated ${esc(rt.policy_last_updated)}</div>`:""}
+    ${src(rt.evidence_url,"returns policy")}`:`<div class="small">returns policy: not verified</div>`}
+    <div class="dash"></div>
+    ${p.terms?`
+    <div class="kv"><span>Guarantee</span><span>${tm.guarantee_years!=null?tm.guarantee_years+" yr":"?"}</span></div>
+    <div class="kv"><span>Cancel within</span><span>${tm.cancellation_days!=null?tm.cancellation_days+" days":"?"}</span></div>
+    ${tm.price_promise?`<q>${esc(unq(tm.price_promise))}</q>`:""}
+    ${(tm.key_quotes||[]).slice(0,2).map(c=>`<q>${esc(unq(c))}</q>`).join("")}
+    ${tm.terms_last_updated?`<div class="small">terms dated ${esc(tm.terms_last_updated)}</div>`:""}
+    ${src(tm.evidence_url,"terms")}`:`<div class="small">terms: not verified</div>`}
+    <div class="dash"></div>
+    <div class="small">EVIDENCE (SHA-256 of each capture)</div>
+    <div class="shots">${Object.entries(ev).map(([k,e])=>`<a href="/api/evidence/${esc(e.sha256)}" target="_blank" title="${esc(k)}"><img src="/api/evidence/${esc(e.sha256)}" alt="${esc(k)}"></a>`).join("")}</div>
+    ${Object.entries(ev).map(([k,e])=>`<div class="small">${esc(k)} ${esc(e.sha256.slice(0,24))}…</div>`).join("")}
+    <div class="dash"></div>
+    <div class="small">RECEIPT HASH</div><div class="small" style="color:var(--ink)">${esc(rec.hash)}</div>
+    <div class="c"><span class="seal ${sealed?"":"bad"}">${sealed?"✓ SEAL INTACT":"✗ EDITED AFTER CAPTURE"}</span></div>
+  </div>`;
+}
+
+function render(rec,sealed,diff){
+  let side;
+  if(!diff){
+    side=`<div class="panel"><div class="k">Sealed</div><div class="verdict v-kept">Receipt #${esc(rec.id)}</div>
+      <p style="color:var(--soft)">Keep this. If the price, delivery, returns window, guarantee or terms change before your order arrives, check it again and Promise Receipt will show exactly what moved.</p>
+      ${(rec.unverified||[]).length?`<p style="color:#ff8a7a;font:13px 'IBM Plex Mono'">Not verified: ${rec.unverified.map(esc).join(", ")}</p>`:""}
+      <div class="btns"><button onclick="checkNow('${esc(rec.id)}')">Check now</button></div></div>`;
+  }else{
+    const words={broken:"Promise broken",changed:"Something changed",kept:"Promises kept",unchecked:"Could not check"};
+    side=`<div class="panel"><div class="k">Checked ${esc(diff.checked_at)}</div>
+      <div class="verdict v-${esc(diff.verdict)}">${words[diff.verdict]||esc(diff.verdict)}</div>
+      <div style="color:var(--soft);font:13px 'IBM Plex Mono'">${diff.worse} worse for you · ${diff.changed} changed · ${diff.unchecked} not checked</div>
+      <table><tr><th>Promise</th><th>Then</th><th>Now</th><th></th></tr>
+      ${diff.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${esc(r.then)}</td><td>${esc(r.now)}</td><td class="st ${esc(r.status)}">${esc(r.status)}</td></tr>`).join("")}</table>
+      <div class="btns"><button class="ghost" id="speak">▶ Hear it</button><button class="ghost" onclick="checkNow('${esc(rec.id)}')">Check again</button></div></div>
+      ${diff.letter?`<div class="panel"><div class="k">Your complaint, drafted from sealed facts</div><textarea id="letter">${esc(diff.letter)}</textarea>
+      <div class="btns"><button class="ghost" onclick="navigator.clipboard.writeText($('#letter').value)">Copy</button></div></div>`:""}`;
+  }
+  $("#result").innerHTML=`<div class="out">${paper(rec,sealed)}<div class="side">${side}</div></div>`;
+  $("#result").classList.remove("hidden");
+  const sp=$("#speak");
+  if(sp)sp.onclick=async()=>{
+    sp.disabled=true; sp.textContent="…";
+    const pr=(rec.promises||{}).product||{};
+    const bad=diff.rows.filter(r=>r.status==="worse"||r.status==="changed").map(r=>`${r.label} was ${r.then}, now ${r.now}`);
+    const text=`${rec.name}. ${pr.product_name||""}. ${bad.length?"Since your receipt: "+bad.join("; ")+".":"Every promise checked is still being kept."}`;
+    try{const r=await fetch("/api/speak",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text})});
+      if(!r.ok)throw 0; new Audio(URL.createObjectURL(await r.blob())).play(); sp.textContent="▶ Hear it";}catch(e){sp.textContent="Voice unavailable";}
+    sp.disabled=false;
+  };
+  $("#result").scrollIntoView({behavior:"smooth"});
+}
+async function shop(v){const r=await fetch("/api/demo-shop"+(v?"/"+v:""),{method:v?"POST":"GET"}); $("#dv").textContent=(await r.json()).version;}
+if(new URLSearchParams(location.search).has("demo")){$("#demo").classList.remove("hidden"); shop();}
+loadSaved();
+</script>
+</body>
+</html>

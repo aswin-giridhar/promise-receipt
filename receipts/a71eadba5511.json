@@ -1,0 +1,77 @@
+{
+  "url": "https://www.ikea.com/gb/en/p/billy-bookcase-white-00263850/",
+  "domain": "ikea.com",
+  "name": "Ikea",
+  "captured_at": "2026-11-28 14:21:50 GMT Standard Time",
+  "agent": "h/web-surfer-flash",
+  "promises": {
+    "product": {
+      "product_name": "BILLY Bookcase, white, 80x28x202 cm",
+      "seller": "IKEA (UK)",
+      "price_gbp": 55.0,
+      "was_price_gbp": null,
+      "in_stock": true,
+      "delivery_promise": "Home delivery to SW1A 1AA (shown as \"Available\")",
+      "delivery_cost_gbp": null,
+      "other_claims": [
+        "Return within 365 days for a full refund*",
+        "Collect 11 points with IKEA Family. Pay with IKEA Family credit card and collect double points for every \u00a35 spent",
+        "Have your BILLY professionally assembled for \u00a320.60*. *Assembly service starts from \u00a333",
+        "Finance Available, T&Cs apply",
+        "In stock at IKEA Oxford Street",
+        "Click and collect at IKEA Oxford Street"
+      ],
+      "key_quote": "\u00a355 - Return within 365 days for a full refund*",
+      "evidence_url": "https://www.ikea.com/gb/en/p/billy-bookcase-white-00263850/",
+      "summary": "IKEA's BILLY Bookcase, white, 80x28x202 cm is priced at \u00a355 (no was price). It is in stock at IKEA Oxford Street, available for click and collect there, and home delivery to SW1A 1AA is available. Promises include: return within 365 days for a full refund, 11 IKEA Family points, professional assembly for \u00a320.60, and finance available. No specific delivery cost is stated on the page."
+    },
+    "returns": {
+      "returns_days": 365,
+      "free_returns": true,
+      "return_cost_gbp": 0.0,
+      "refund_method": "Refunds issued back to the payment type used to make the purchase; if proof of purchase cannot be provided, refunds may only be issued to a refund card",
+      "exclusions": [
+        "Custom-made products, food products, appliances that have already been installed, custom countertops, as-is products, items that have been opened/assembled/not sellable at full retail value, items with signs of use beyond testing, modified/dirty/stained/damaged merchandise"
+      ],
+      "policy_last_updated": "Not explicitly stated on the policy page",
+      "key_quote": "Return within 365 days for a full refund*",
+      "evidence_url": "https://www.ikea.com/gb/en/customer-service/returns-claims/return-policy/",
+      "summary": "IKEA's returns policy: 365-day return window, free returns (IKEA pays return shipping), refunds issued to original payment method (or refund card if no proof of purchase), exclusions include custom-made products, food, installed appliances, custom countertops, as-is items, and used/damaged merchandise."
+    },
+    "terms": {
+      "guarantee_years": null,
+      "price_promise": "",
+      "cancellation_days": 14,
+      "terms_last_updated": "01/06/2025",
+      "key_quotes": [
+        "You can cancel your whole order up until 14 days after the delivery date and we will provide you with a full refund (including the basic delivery charge).",
+        "Items can be returned within 365 days of making your purchase or receiving your delivery.",
+        "Date updated: 01/06/2025"
+      ],
+      "evidence_url": "https://www.ikea.com/gb/en/customer-service/terms-conditions/general-terms-and-conditions-pubf0169731/",
+      "summary": "IKEA's terms and conditions (last updated 01/06/2025) allow online order cancellation within 14 days of delivery; the BILLY bookcase has no specific manufacturer guarantee listed on IKEA's guarantee page; no dedicated price-promise page was found on the IKEA UK site."
+    }
+  },
+  "evidence": {
+    "product": {
+      "sha256": "ee4c408ef6c9fd607b31af6f3c3f967686c5ab146c0057206bf521a81e582fd7",
+      "bytes": 219078
+    },
+    "terms": {
+      "sha256": "6b2b1e50b448ae8e2f5c674575ea2ea9dc2316074deff073042db67141ee0bd4",
+      "bytes": 133781
+    },
+    "returns": {
+      "sha256": "9c7a394847ecb5e7a3a3d90bd8a85be25496bc64d269e0a9919bcafa0691b0f1",
+      "bytes": 222705
+    }
+  },
+  "unverified": [],
+  "sessions": {
+    "product": "4750a886-23eb-49f7-9ef5-81c8117d939d",
+    "returns": "9520f76c-10b3-46d4-8637-07469a642c60",
+    "terms": "b19867a5-c6e9-49db-b100-17c16db47edb"
+  },
+  "hash": "a71eadba551138088d2111c5888b356017fd7223958ec5a2782822a4dcf76f0f",
+  "id": "a71eadba5511"
+}
