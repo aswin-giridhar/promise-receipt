@@ -112,6 +112,9 @@ def compare(old_promises: Dict[str, Any], new_results: Dict[str, Any]) -> Dict[s
         elif blank_new:
             # A blocked or dead page re-read as nulls is not evidence the promise changed.
             status = "missing_now"
+        elif blank_old:
+            # The first run did not see it; a later run finding it is new information, not a changed promise.
+            status = "newly_found"
         elif kind == "date":
             # A new 'last updated' date is a real signal, but not itself a broken promise.
             status = "same" if _norm_text(old) == _norm_text(new) else "updated"

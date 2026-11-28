@@ -1,6 +1,6 @@
 {
   "receipt_id": "a71eadba5511",
-  "verdict": "changed",
+  "verdict": "partial",
   "rows": [
     {
       "probe": "product",
@@ -14,7 +14,7 @@
       "probe": "product",
       "field": "delivery_cost_gbp",
       "label": "Delivery cost",
-      "status": "changed",
+      "status": "newly_found",
       "then": "not stated",
       "now": "free"
     },
@@ -70,7 +70,7 @@
       "probe": "terms",
       "field": "guarantee_years",
       "label": "Guarantee",
-      "status": "changed",
+      "status": "newly_found",
       "then": "not stated",
       "now": "1 year"
     },
@@ -92,7 +92,7 @@
     }
   ],
   "worse": 0,
-  "changed": 2,
+  "changed": 0,
   "unchecked": 4,
   "checked_at": "2026-11-28 15:20:17 GMT Standard Time",
   "evidence_now": {
